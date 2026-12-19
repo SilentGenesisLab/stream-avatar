@@ -1,0 +1,11 @@
+# Install a CUDA build of PyTorch first.
+numpy==1.26.4
+scipy>=1.13,<1.17
+opencv-contrib-python==4.11.0.86
+mediapipe==0.10.21
+jax==0.4.35
+jaxlib==0.4.35
+transformers==4.50.0
+safetensors>=0.4
+websockets==15.0.1
+requests>=2.32,<3

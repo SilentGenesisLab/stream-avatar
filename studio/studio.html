@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name=viewport content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Stream Avatar · 数字人试播室</title>
+<style>
+*{box-sizing:border-box}body{color:#e9f3f5;background:#091116;font:15px/1.62 "Microsoft Yahei UI",sans-serif;margin:0}main{width:min(1100px,94%);margin:0 auto;padding:16px 0 32px}
+header,.row,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding-bottom:12px;margin-bottom:18px;border-bottom:1px solid #26353f;justify-content:space-between}header strong{font-size:17px;letter-spacing:.08em}header b,a,.teal{color:#82e7cc}#light{border-radius:100%;height:8px;width:8px;display:inline-block;margin-right:9px;background:#daa76c}#light.on{background:#63e9b5;box-shadow:0 0 14px #72eabe}
+.cols{display:grid;grid-template-columns:minmax(320px,42%) minmax(0,1fr);gap:32px;align-items:center}.portrait{position:relative;margin:auto;width:min(100%,max(320px,46vh));border-radius:18px;overflow:hidden;background:#10222a}canvas{display:block;width:100%;aspect-ratio:4/7}
+.tag{background:#08120ee0;color:#c2f8e9;position:absolute;bottom:14px;left:14px;padding:4px 12px;border-radius:18px;font-size:13px}
+h1{font-size:clamp(24px,3vw,35px);line-height:1.34;margin:8px 0 12px}h2{font-size:15px;margin:0 0 8px}p{margin:8px 0;color:#afc5d2}section{min-width:0}button,select,input{font:inherit}select,button{border:1px solid #384d5c;border-radius:8px;padding:9px 12px;background:#162731;color:inherit;cursor:pointer}button:hover,select:hover{border-color:#75e3cc}
+button:disabled,select:disabled{opacity:.46;cursor:default}.primary{font-weight:700;color:#08251e;background:#85e8cf;border-color:#85e8cf}#stop{color:#ffb7a2}#stop:not(:disabled){border-color:#e79780}
+.group{display:flex;gap:12px;margin:18px 0}.group label{flex:1;color:#a9bfcc;font-size:13px}.group select{width:100%;margin-top:6px;font-size:15px}
+.file{justify-content:space-between;margin:12px 0;display:flex;gap:10px;align-items:center}.file input{max-width:65%;font-size:13px;color:#aac1ce}
+small,footer{color:#91a9b8;font-size:13px}input{accent-color:#87e4ca}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:15px 0 10px;font-variant-numeric:tabular-nums}
+.metrics span{background:#12222b;color:#b8cad4;padding:10px;border-radius:9px;font-size:12px}.metrics b{display:block;font-size:24px;color:#b5f7e7}
+.meter{height:5px;background:#293c45;border-radius:8px;overflow:hidden;margin-top:10px}#bar{height:100%;background:#83e8c7;width:0}
+footer{border-top:1px solid #273943;margin-top:19px;padding-top:12px;justify-content:space-between}hr{border:0;border-bottom:1px solid #273842;margin:16px 0}
+@media(max-width:800px){.cols{grid-template-columns:1fr;gap:14px}.portrait{width:min(60vw,33vh)}header{font-size:12px}button{font-size:14px}.metrics{grid-template-columns:1fr 1fr}}
+
+[hidden]{display:none!important}body{font-size:14px}header{margin-bottom:12px}main{padding-top:12px}.cols{gap:26px}.tabs{border-bottom:1px solid #334751;gap:18px}.tabs button{border:0;border-bottom:3px solid transparent;font-size:17px;font-weight:700;border-radius:0;padding:9px 0;color:#98adbc;background:none}.tabs button[aria-selected=true]{color:#8deacc;border-color:#8deacc}.desc{justify-content:space-between;font-size:13px}.desc span{margin-left:auto;color:#9bb3bf}.link{border:0;background:none;padding:3px 0;color:#98ecd8}.group{margin:12px 0 14px}.speech{align-items:flex-end}.speech input{display:block;width:100%;height:36px}.speech b{float:right}.speech label{min-width:0}textarea{width:100%;resize:vertical;background:#0f1e26;border:1px solid #3c5362;color:#f2f7fa;min-height:111px;border-radius:9px;margin:6px 0 0;padding:12px;font:15px/1.64 "Microsoft YaHei UI",sans-serif;outline-color:#7fdcbd}
+.panel{margin-top:12px;justify-content:space-between;border-top:1px solid #253540;padding-top:11px}#stop{min-width:85px;padding:5px 16px}#talkBtn{font-size:15px;padding:10px 22px}#exports{margin-top:7px;gap:18px}#notes{display:block;margin:7px 0}.metrics{margin:10px 0 6px}.metrics i{font-style:normal}.metrics b{font-size:21px}.metrics span{padding:8px}.portrait{width:min(100%,max(320px,47vh))}footer{margin-top:14px}#off{font-size:13px;padding:5px 9px}
+@media(max-width:800px){.portrait{width:min(56vw,34vh)}.cols{gap:8px}.group{margin:10px 0}.group label{min-width:0}.group select{padding:8px 4px;font-size:13px}.metrics{grid-template-columns:1fr 1fr}.tabs button{font-size:15px}#talkBtn{padding:9px 12px}footer{gap:5px}}
+
+#idleClip{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;opacity:0;transition:opacity .09s linear}#idleClip.visible{opacity:1}
+.chatTop,.sendRow,.chatControls{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.chatTop{margin:8px 0;color:#bbd3e2;font-size:13px}.chatTop button{font-size:13px}#chatThread{height:clamp(165px,28vh,355px);padding:14px;overflow-y:auto;scrollbar-color:#395363 #111e27;background:#0b171e;border:1px solid #2b404c;border-radius:14px;overscroll-behavior:contain}
+#emptyChat{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:10px 14px;gap:7px}#emptyChat strong{font-size:23px;font-weight:600;letter-spacing:.01em}#emptyChat small{color:#a1b9c5}
+.bubble{font-size:15px;line-height:1.62;display:block;max-width:90%;width:fit-content;white-space:pre-wrap;overflow-wrap:anywhere;margin-bottom:9px;padding:9px 13px;border-radius:13px;background:#21333f}
+.bubble.ask{margin-left:auto;background:#19443e;color:#ccf8e9;border-bottom-right-radius:3px}.bubble.reply{border-bottom-left-radius:3px}.bubble.cut{color:#9db2bd}.bubble small{display:block;font-size:12px;color:#f1bb87}.bubble.busy{color:#96cbbb}
+#composer{padding:0 12px 10px;border:1px solid #385361;background:#101f28;border-radius:13px;margin-top:10px}#composer:focus-within{border-color:#86d6c4}#chatInput{background:transparent;border:none;resize:none;outline:0;margin:0;min-height:62px;padding:10px 0 4px}
+#sendChat{min-width:107px}#chatHint{color:#95b1bf;font-size:12px}.chatControls select{font:inherit;font-size:13px;padding:6px 10px}.chatControls{justify-content:flex-start;flex-wrap:wrap;margin:8px 0}#chatProgress{margin-left:auto;color:#93dcca;font-size:12px}#examples{display:flex;gap:7px;flex-wrap:wrap;margin:6px 0}#examples button{display:block;padding:5px 9px;font-size:12px;background:#112731;color:#a6ddd4;border-radius:7px}
+@media(max-width:800px){#chatThread{height:clamp(145px,23vh,215px)}#emptyChat{padding:2px}#emptyChat strong{font-size:19px}#chatProgress{margin-left:0}.tabs{gap:12px}#chatInput{font-size:16px}.chatControls select{padding:5px}#chatHint{max-width:59%}.chatTop{font-size:12px}#sendChat{min-width:82px}.bubble{max-width:97%}}
+</style></head><body data-default="chat"><main><header><strong>数字人试播室　<b>28</b></strong><span><i id="light"></i><span id="status">等待音频</span></span><small id="gpu">本机推理</small><a href="/train">＋ 训练人物</a></header>
+<div class="cols"><div class="portrait"><canvas width="768" height="1344" id="screen"></canvas><video id="idleClip" muted loop playsinline preload="auto"></video><span class="tag">合成画面　/　<span id="elapsed">待机</span></span></div>
+<section><div class="row tabs" role="tablist"><button id="chatTab" role="tab" data-lock>Chat 对话</button><button id="tTab" role="tab" data-lock>文字口播</button><button id="aTab" role="tab" data-lock>音频与麦克风</button></div>
+<div class="group"><label>人物<select data-lock id="actor"><!--ACTORS--></select></label>
+<label>音频等待<select id="lag" data-lock><option value="2">80 ms · 极低延迟</option><option value="3">120 ms · 快速</option><option value="4">160 ms · 互动</option><option value="6" selected>240 ms · 均衡</option><option value="10">400 ms · 细节</option></select></label></div>
+<label id="cadenceLabel" hidden><input id="cadence" type="checkbox" data-lock checked> 参考原片语速 <span id="pace"></span></label><div id="chatPane" hidden>
+<div class="chatTop"><span>Qwen3 4B　·　本机对话</span><button class="link" id="clearChat">清空对话</button></div>
+<div id="chatThread" aria-live="polite" role="log"><div id="emptyChat"><strong>想聊点什么？</strong><small>输入消息，我会一边回答一边说。随时发下一条就能打断我。</small>
+<div id="examples"><button>为什么天空是蓝色的？</button><button>讲一个海边的小故事</button></div></div></div>
+<form id="composer"><textarea id="chatInput" aria-label="消息" maxlength="1000" rows="2" placeholder="输入消息，按 Enter 发送"></textarea>
+<div class="sendRow"><span id="chatHint">Shift + Enter 换行</span><button type="submit" class="primary" id="sendChat" disabled>发送 ↑</button></div></form>
+<div class="chatControls"><select id="chatVoice" aria-label="对话语言" data-lock><option value="zh">普通话</option><option value="es">墨西哥西语</option></select><select id="chatSpeed" aria-label="回复语速" data-lock><option value=".85">0.85×</option><option value="1" selected>1.00×</option><option value="1.15">1.15×</option><option value="1.3">1.30×</option></select><span id="chatProgress"></span></div>
+</div>
+<div id="words">
+<div class="row desc"><label for="script">口播文字</label><span id="chars"></span><button class="link" id="labial" data-lock>闭唇测试</button><button class="link" id="sample" data-lock>填入示例</button></div>
+<textarea rows="4" id="script" maxlength="2000" data-lock placeholder="在这里输入文字，按 Ctrl + Enter 开始生成"></textarea>
+<div class="group speech"><label>音色<select id="voice" data-lock><option value="zh">普通话 · Huayan</option><option value="es">墨西哥西语 · Ald</option></select></label><label>语速 <b id="factor">1.00×</b><input type="range" min=".7" max="1.4" step=".05" id="speed" value="1" data-lock></label></div>
+<div class="row"><button id="talkBtn" data-lock class="primary" data-mode="talk">生成并播放</button><label><input id="make" type="checkbox" data-lock checked> 保存 MP4 和 WAV</label></div>
+<div class="row" id="exports" hidden><a id="mp4" download>下载视频 MP4</a><a id="wav" download>下载语音 WAV</a></div>
+<small id="notes">切换人物可预览形象，点「闭唇测试」试听连续双唇音。</small></div>
+<div id="sound" hidden><div class="row"><button class="primary" data-lock data-mode="cn">中文示例</button><button data-lock data-mode="demo">西语示例</button><button data-lock data-mode="mic">打开麦克风</button></div>
+<div class="file"><input type=file data-lock id="file" accept="audio/*"><button data-lock id="fileBtn" data-mode="file" disabled>驱动本地音频</button></div>
+<div class="row"><label><input type="checkbox" data-lock id="save"> 录制本次试播</label><a id="download" hidden download="live-preview.webm">保存 WebM</a></div>
+<small>麦克风默认静音监听，勾选录制会保留声音。切到后台将停止试播。</small>
+</div><div class="row panel"><button disabled id="stop">停止</button><small><span id="lead">语音首块 <span id="ttsFirst">—</span> ms</span><span id="audtime" hidden>显示目标 <span id="target">360</span> ms</span>　·　单帧处理 <span id="work">—</span> ms</small></div><div class="meter"><div id="bar"></div></div>
+<div class="metrics"><span><i id="statname">首帧 ms</i><b id="first">—</b></span><span><i id="statnow">当前延迟 ms</i><b id="ms">—</b></span><span>显示帧率<b id="fps">—</b></span><span>跳过帧数<b id="skip">—</b></span></div>
+<small id="timehelp">按音频时钟从采集到画布绘制计时，另留 120 ms 播放缓冲。不含加载、麦克风硬件及屏幕刷新。</small>
+</section></div><footer><span>AI 合成画面　·　固定人物底片循环，实时生成嘴部</span><span>仅在本机处理　·　切到后台会停止试播</span><button id="off" data-lock>退出本机服务</button></footer></main><script src="/app.js"></script><script src="/talk.js"></script><script src="/chat.js"></script></body></html>
